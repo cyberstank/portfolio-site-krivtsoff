@@ -11,6 +11,7 @@ import Button from '@/components/ui/button';
 import { Particles } from '@/components/ui/particles';
 import Separator from '@/components/ui/separator';
 import { CURTAIN_PEEK_PX, CURTAIN_QUERY } from '@/lib/curtain';
+import { githubRepoUrl } from '@/lib/github';
 import { REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/media-query';
 import { useParticleColor } from '@/lib/particle-color';
 import { socialLinks } from '@/lib/social-links';
@@ -249,7 +250,7 @@ const Footer = () => {
               {t.rich('made-with', {
                 link: (chunks) => (
                   <a
-                    href="https://github.com/jesuisstan/portfolio-site-krivtsoff"
+                    href={githubRepoUrl('portfolio-site-krivtsoff')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-sm underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"

@@ -31,6 +31,7 @@ import type {
 } from '@/constants/projects';
 import { projects } from '@/constants/projects';
 import { FILTER_CHIP_CLASS } from '@/lib/filter-chip';
+import { githubProfileUrl, githubUsername } from '@/lib/github';
 import { useSmoothScrollTo } from '@/lib/smooth-scroll';
 import { cn } from '@/lib/utils';
 
@@ -152,7 +153,7 @@ const categories: ProjectFilter[] = [
   'mobile'
 ];
 
-const octoprofileUrl = `https://octoprofile.vercel.app/user?id=${process.env.NEXT_PUBLIC_GITHUB_PROFILE}`;
+const octoprofileUrl = `https://octoprofile.vercel.app/user?id=${githubUsername}`;
 
 /** Projects section with category filtering and per-card action links. */
 const Projects = () => {
@@ -281,11 +282,7 @@ const Projects = () => {
   const ctas = (
     <div className="grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
       <Button asChild size="lg" className="h-12 px-8 text-base">
-        <a
-          href={process.env.NEXT_PUBLIC_LINK_GITHUB}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href={githubProfileUrl} target="_blank" rel="noopener noreferrer">
           <Github className="size-5" />
           {t('view-more')}
         </a>

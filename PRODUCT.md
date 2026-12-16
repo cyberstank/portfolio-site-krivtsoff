@@ -85,9 +85,8 @@ the social links live in the footer.
 - **A third language.** English and French shipped on 2026-07-30; the French market need is met.
   Russian remains a possibility, not a commitment, and is not scheduled. Adding one means a locale in
   `src/i18n/routing.ts` and a third catalogue — the architecture does not otherwise constrain it.
-- `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_CONTACT_PHONE` exist in `.env.local` but no code reads
-  them. Whether the site should display a direct email or phone number is unresolved; do not assume it
-  does.
+- **A direct email or phone number.** The contact section shows the location plus the messenger links;
+  whether the site should also display an email or a phone number is unresolved. Do not assume it does.
 
 ## Brand Commitments
 

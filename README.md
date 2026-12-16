@@ -73,7 +73,7 @@ The site is deployed on Vercel and can be accessed at [krivtsoff.online](https:/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/jesuisstan/portfolio-site-krivtsoff.git
+git clone https://github.com/cyberstank/portfolio-site-krivtsoff.git
 cd portfolio-site-krivtsoff
 ```
 
@@ -101,9 +101,10 @@ Create a `.env.local` file in the root directory with the following variables. A
 # Contact Information
 NEXT_PUBLIC_CONTACT_LOCATION=
 
+# GitHub username (not a URL) — every GitHub link on the site is built from it
+NEXT_PUBLIC_GITHUB_PROFILE=...
+
 # Social Media Links
-NEXT_PUBLIC_LINK_GITHUB=https://...
-NEXT_PUBLIC_GITHUB_PROFILE=https://...
 NEXT_PUBLIC_LINK_LINKEDIN=https://...
 NEXT_PUBLIC_LINK_INSTAGRAM=https://...
 NEXT_PUBLIC_LINK_FACEBOOK=https://...
@@ -120,10 +121,6 @@ NEXT_PUBLIC_EMAILJS_USER_ID=...
 ```
 
 Update these values with your actual contact information and social media links.
-
-> `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_CONTACT_PHONE` used to be documented here but no code
-> reads them any more — the contact section shows the location plus the messenger links. They are listed
-> as unused rather than required; wire them back into `Contact.tsx` or delete them from `.env.local`.
 
 5. Run the development server:
 
@@ -204,6 +201,7 @@ src/
 ├── lib/
 │   ├── curtain.ts          # Gate + peek height shared by the footer curtain and its stage
 │   ├── filter-chip.ts      # Shared class list for the Skills and Projects filter chips
+│   ├── github.ts           # GitHub username from the env + the profile / repository URLs built from it
 │   ├── magic-card-color.ts # `useMagicCardColors()` — MagicCard's gradient stops as hex
 │   ├── media-query.ts      # `useMediaQuery()` — SSR-safe `matchMedia` subscription (+ `REDUCED_MOTION_QUERY`)
 │   ├── particle-color.ts   # `useParticleColor()` — the `--foreground` value as hex, for canvas fills
@@ -280,7 +278,7 @@ workflow against the Magic UI registry, but only when an animated component is e
 
 - **Website**: [krivtsoff.online](https://krivtsoff.online)
 - **LinkedIn**: [linkedin.com/in/krivtsoff](https://linkedin.com/in/krivtsoff)
-- **GitHub**: [github.com/jesuisstan](https://github.com/jesuisstan)
+- **GitHub**: [github.com/cyberstank](https://github.com/cyberstank)
 
 ---
 

@@ -1,3 +1,5 @@
+import { githubRepoUrl } from '@/lib/github';
+
 export type ProjectCategory = 'full-stack' | 'frontend' | 'game' | 'mobile';
 
 export type ProjectFilter = 'all' | ProjectCategory;
@@ -41,7 +43,7 @@ export const projects: Project[] = [
     ],
     category: ['mobile', 'full-stack'],
     liveUrl: 'https://deezeroom.expo.app/',
-    githubUrl: 'https://github.com/jesuisstan/deezeroom'
+    githubUrl: githubRepoUrl('deezeroom')
   },
   {
     key: 'hypertube',
@@ -58,7 +60,7 @@ export const projects: Project[] = [
     ],
     category: 'full-stack',
     liveUrl: 'https://hypertube-video-library.vercel.app',
-    githubUrl: 'https://github.com/jesuisstan/hypertube-video-library'
+    githubUrl: githubRepoUrl('hypertube-video-library')
   },
   {
     key: 'matcha',
@@ -74,7 +76,7 @@ export const projects: Project[] = [
     ],
     category: 'full-stack',
     liveUrl: 'https://matcha-find-your-date.vercel.app',
-    githubUrl: 'https://github.com/jesuisstan/matcha-find-your-date'
+    githubUrl: githubRepoUrl('matcha-find-your-date')
   },
   {
     key: 'ocreet',
@@ -91,7 +93,7 @@ export const projects: Project[] = [
     ],
     category: ['full-stack', 'game'],
     liveUrl: 'https://four2-ocreet.onrender.com/',
-    githubUrl: 'https://github.com/jesuisstan/42-ocreet'
+    githubUrl: githubRepoUrl('42-ocreet')
   },
   {
     key: 'tetris',
@@ -109,7 +111,7 @@ export const projects: Project[] = [
     ],
     category: ['full-stack', 'game'],
     liveUrl: 'https://tetris-game-frontend.onrender.com/',
-    githubUrl: 'https://github.com/jesuisstan/tetris-game'
+    githubUrl: githubRepoUrl('tetris-game')
   },
   // Hidden for now, not deleted: uncomment to show again (Omio also brings back the 'frontend' filter in Projects.tsx).
   // {
@@ -127,7 +129,7 @@ export const projects: Project[] = [
   //   ],
   //   category: 'full-stack',
   //   liveUrl: 'https://contact-book-frontend-1n4u.onrender.com/',
-  //   githubUrl: 'https://github.com/jesuisstan/ContactBookFullstackApp'
+  //   githubUrl: githubRepoUrl('ContactBookFullstackApp')
   // },
   // {
   //   key: 'omio',
@@ -142,7 +144,7 @@ export const projects: Project[] = [
   //   ],
   //   category: 'frontend',
   //   liveUrl: 'https://omio-like-search-bar.onrender.com/',
-  //   githubUrl: 'https://github.com/jesuisstan/OmioSearchBar'
+  //   githubUrl: githubRepoUrl('OmioSearchBar')
   // },
   // {
   //   key: 'info-map',
@@ -159,8 +161,8 @@ export const projects: Project[] = [
   //     'Yelp Fusion API'
   //   ],
   //   category: 'full-stack',
-  //   liveUrl: 'https://github.com/jesuisstan/InfoMapApp#demonstration',
-  //   githubUrl: 'https://github.com/jesuisstan/InfoMapApp'
+  //   liveUrl: githubRepoUrl('InfoMapApp#demonstration'),
+  //   githubUrl: githubRepoUrl('InfoMapApp')
   // },
   {
     key: 'pong',
@@ -179,7 +181,7 @@ export const projects: Project[] = [
       '2FA'
     ],
     category: ['full-stack', 'game'],
-    liveUrl: 'https://github.com/jesuisstan/PongTheGame#demonstration',
-    githubUrl: 'https://github.com/jesuisstan/PongTheGame'
+    liveUrl: githubRepoUrl('PongTheGame#demonstration'),
+    githubUrl: githubRepoUrl('PongTheGame')
   }
 ];

@@ -306,13 +306,9 @@ wins on product and voice decisions; `DESIGN.md` wins on visual ones. See also
 ### Environment variables
 
 Every key is `NEXT_PUBLIC_*` and therefore public by design (inlined into the client bundle): the
-contact location, social/messenger links, the CV download URL, and the EmailJS service/template/user
-IDs. `README.md` documents the full list. Nothing secret may be added under that prefix.
-
-`.env.local` also carries `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_CONTACT_PHONE`, which **no code
-reads** — they stopped being used in commit `ddc13b9`, long before the TypeScript and shadcn work. The
-contact section renders Location plus the messenger links. Either wire them back in or drop them from
-`.env.local`; do not treat their presence as proof the site displays an email or a phone number.
+contact location, the GitHub username, social/messenger links, the CV download URL, and the EmailJS
+service/template/user IDs. `README.md` documents the full list. Nothing secret may be added under that
+prefix.
 
 ## Code conventions
 

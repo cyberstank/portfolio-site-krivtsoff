@@ -1,6 +1,8 @@
 import type { LucideIcon } from 'lucide-react';
 import { Github, Linkedin } from 'lucide-react';
 
+import { githubProfileUrl } from '@/lib/github';
+
 export type BannerStatKey =
   'projects' | 'experience' | 'hours' | 'certifications';
 
@@ -56,7 +58,7 @@ export const bannerStats: BannerStat[] = [
 export const bannerSocialLinks: BannerSocialLink[] = [
   {
     label: 'GitHub',
-    href: process.env.NEXT_PUBLIC_LINK_GITHUB,
+    href: githubProfileUrl,
     icon: Github
   },
   {

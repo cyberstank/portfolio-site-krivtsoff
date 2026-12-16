@@ -1,6 +1,8 @@
 import type { LucideIcon } from 'lucide-react';
 import { Facebook, Github, Instagram, Linkedin } from 'lucide-react';
 
+import { githubProfileUrl } from '@/lib/github';
+
 export interface SocialLink {
   icon: LucideIcon;
   href: string | undefined;
@@ -11,7 +13,7 @@ export interface SocialLink {
 export const socialLinks: SocialLink[] = [
   {
     icon: Github,
-    href: process.env.NEXT_PUBLIC_LINK_GITHUB,
+    href: githubProfileUrl,
     label: 'GitHub'
   },
   {
