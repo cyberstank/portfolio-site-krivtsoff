@@ -151,8 +151,9 @@ quality is the product, not decoration.
 
 **One page, two locales.** `src/app/[locale]/page.tsx` renders a flex column holding `<main>` — the
 sections in order: `NavBar`, `Banner`, `SkillsAndTech`, `Experience`, `Projects`, then `Contact` wrapped
-in `CurtainStage` — and `Footer` plus `ScrollToTop` as siblings *after* it. `ScrollToTop` is a fixed
-control outside the section flow, which reveals itself from an `IntersectionObserver` on the hero.
+in `CurtainStage` — and `Footer` plus `FloatingActions` as siblings *after* it. `FloatingActions` is a
+fixed pair of controls outside the section flow, which reveals itself from an `IntersectionObserver` on
+the hero.
 
 Three mechanical constraints in that shell break silently if changed. The footer's travel is an in-flow
 spacer inside `<main>`, never a bottom margin on it: a margin falls outside the sticky containing block,

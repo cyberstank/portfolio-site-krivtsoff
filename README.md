@@ -190,7 +190,7 @@ src/
 │   ├── CurtainStage.tsx    # Locks the last section while the footer curtain draws over it
 │   ├── NavBar.tsx          # Sticky navigation, mobile drawer (sheet), theme + language toggles
 │   ├── LanguageToggle.tsx  # Segmented EN/FR switch; each segment links to that locale
-│   ├── ScrollToTop.tsx     # Floating back-to-top control, shown once the hero scrolls away
+│   ├── FloatingActions.tsx # Floating CV download + back-to-top controls, shown once the hero scrolls away
 │   ├── Footer.tsx          # Site footer + particle field + social links
 │   ├── SmoothScroll.tsx    # Mounts the Lenis scroll inertia; renders nothing under reduced motion
 │   └── ThemeProvider.tsx   # next-themes wrapper
@@ -200,6 +200,7 @@ src/
 │   └── technologies.ts     # Technology / logo entries
 ├── lib/
 │   ├── curtain.ts          # Gate + peek height shared by the footer curtain and its stage
+│   ├── download-cv.ts      # `downloadCv()` — the CV download behind every CV button (reads env)
 │   ├── filter-chip.ts      # Shared class list for the Skills and Projects filter chips
 │   ├── github.ts           # GitHub username from the env + the profile / repository URLs built from it
 │   ├── magic-card-color.ts # `useMagicCardColors()` — MagicCard's gradient stops as hex

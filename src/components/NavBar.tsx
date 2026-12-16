@@ -27,6 +27,7 @@ import Sheet, {
   SheetTitle,
   SheetTrigger
 } from '@/components/ui/sheet';
+import { downloadCv } from '@/lib/download-cv';
 import { useScrollInertiaLock, useSmoothScrollTo } from '@/lib/smooth-scroll';
 import { cn } from '@/lib/utils';
 
@@ -146,24 +147,6 @@ const NavBar = () => {
     setTimeout(jump, DRAWER_CLOSE_MS);
   };
 
-  const downloadCV = () => {
-    // Create link to PDF file in public folder
-    const cvUrl =
-      process.env.NEXT_PUBLIC_LINK_CV_DOWNLOAD ||
-      '/Krivtsov Stanislav_Frontend developer_CV.pdf';
-
-    // Create temporary <a> element for download
-    const link = document.createElement('a');
-    link.href = cvUrl;
-    link.download = 'Krivtsov Stanislav_Frontend developer_CV.pdf'; // Filename when downloading
-    link.target = '_blank';
-
-    // Add element to DOM, click it and remove
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   const isDark = mounted && resolvedTheme === 'dark';
 
   return (
@@ -237,7 +220,7 @@ const NavBar = () => {
             />
 
             {/* Download CV */}
-            <Button className="hidden sm:flex" onClick={downloadCV}>
+            <Button className="hidden sm:flex" onClick={downloadCv}>
               <Download />
               {tCommon('download-cv')}
             </Button>
@@ -277,7 +260,7 @@ const NavBar = () => {
                       {t(`items.${item.key}`)}
                     </Button>
                   ))}
-                  <Button className="mt-4 h-11" onClick={downloadCV}>
+                  <Button className="mt-4 h-11" onClick={downloadCv}>
                     <Download />
                     {tCommon('download-cv')}
                   </Button>

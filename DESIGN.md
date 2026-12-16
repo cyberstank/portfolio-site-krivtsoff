@@ -215,8 +215,8 @@ whole vocabulary.
 - **Body** (400, `text-base` 1rem; section ledes step up to `text-lg sm:text-xl`, the hero intro to
   `text-lg md:text-xl`): reading copy, held to `max-w-2xl` in the hero and `max-w-3xl` for section
   ledes — roughly 58–70ch, inside the 65–75ch comfort band.
-- **Label** (500, `text-sm` 0.875rem for controls and links; `text-xs` 0.75rem for badges and filter
-  chips): buttons, badges, form labels. Sentence case.
+- **Label** (500, `text-sm` 0.875rem for controls and links; `text-xs` 0.75rem for badges, filter
+  chips and the floating CV label, that last one at 600): buttons, badges, form labels. Sentence case.
 - **Micro label** (500, 10px, `leading-none`): one use only — the technology names under the orbiting
   logos, where 48 of them share one ring and `text-xs` collides. Below the scale on purpose; anything
   that has room for `text-xs` uses `text-xs`.
@@ -302,9 +302,9 @@ inlines the `var()` so the utility resolves again inside `.dark`.
   something genuinely liftable. Currently the messenger QR tiles.
 - **Overlay** (`shadow-overlay`; light `0 4px 8px -2px oklch(0.145 0 0 / 8%), 0 16px 40px -8px oklch(0.145 0 0 / 18%)`,
   dark `0 4px 8px -2px oklch(0 0 0 / 45%), 0 16px 40px -8px oklch(0 0 0 / 70%)`): reserved for surfaces
-  above the page: the mobile sheet, the project-description tooltip, Back To Top, the Footer Curtain panel
-  that slides up over the content, and any future popover or dialog. A floating surface with no shadow reads
-  as pasted onto the page — if it is portalled, it takes this tier.
+  above the page: the mobile sheet, the project-description tooltip, the Floating Actions, the Footer
+  Curtain panel that slides up over the content, and any future popover or dialog. A floating surface with
+  no shadow reads as pasted onto the page — if it is portalled, it takes this tier.
 
   **Known gap — the tier only casts downward.** All three steps use positive `y` offsets, which is right
   for every member above except the Footer Curtain: it rises from the bottom of the viewport, so the edge
@@ -840,13 +840,25 @@ been — no spacer, no locked section, no peek strip, no fixed positioning, and 
 survives at every width, because scrolling to the end of the document is useful either way. A visitor who
 cannot use the effect must never meet a footer they cannot reach.
 
-### Back To Top (floating)
+### Floating Actions
 
-A single floating control, `fixed bottom-6 right-6`, revealed once the hero is 80% scrolled away and
-faded out again when it returns. It is `bg-card/60` with `backdrop-blur-sm` so the content it covers
-stays half-visible — a solid disc parked over the page reads as a defect. Its `z-40` clears both the
-content at `z-10` and the Footer Curtain panel at `z-20`, so it stays reachable and clickable through the
-whole travel — including where it overlaps the parked peek strip.
+Two floating controls in one stack, `fixed bottom-6 right-6`: the CV download directly above Back To Top,
+both `size-12`, `gap-3` apart. They are revealed together once the hero is 80% scrolled away and leave
+together when it returns — a 200ms fade and scale, instant under `prefers-reduced-motion`. Tab reaches the
+CV first, the order the eye does.
+
+**Neither outranks the other.** Both are outline buttons sharing one class constant,
+`FLOATING_BUTTON_CLASS`: `bg-card/60` with `backdrop-blur-sm`, so the content they cover stays half-visible —
+a solid disc parked over the page reads as a defect — and `shadow-overlay`. The CV is not filled teal: the
+nav already carries that action as its primary button, and a second loud one following the visitor down the
+page would spend the signal twice.
+
+**The CV button carries a word because its icon cannot.** A download arrow alone does not say what it
+downloads, so the `Download` icon at `size-4` sits over "CV" in `text-xs font-semibold leading-none`,
+`gap-1` apart. The accessible name is the full `common.download-cv`.
+
+The stack's `z-40` clears both the content at `z-10` and the Footer Curtain panel at `z-20`, so it stays
+reachable and clickable through the whole travel — including where it overlaps the parked peek strip.
 
 ### Theme Toggle (signature)
 

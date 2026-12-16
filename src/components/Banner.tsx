@@ -14,6 +14,7 @@ import {
 import { useRoleReel } from '@/components/banner-reel';
 import Button from '@/components/ui/button';
 import { Particles } from '@/components/ui/particles';
+import { downloadCv } from '@/lib/download-cv';
 import { REDUCED_MOTION_QUERY, useMediaQuery } from '@/lib/media-query';
 import { useParticleColor } from '@/lib/particle-color';
 import { useSmoothScrollTo } from '@/lib/smooth-scroll';
@@ -34,21 +35,6 @@ const Banner = () => {
   const scrollTo = useSmoothScrollTo();
   const t = useTranslations('banner');
   const tCommon = useTranslations('common');
-
-  const downloadCV = () => {
-    const cvUrl =
-      process.env.NEXT_PUBLIC_LINK_CV_DOWNLOAD ||
-      '/Krivtsov Stanislav_Frontend developer_CV.pdf';
-
-    const link = document.createElement('a');
-    link.href = cvUrl;
-    link.download = 'Krivtsov Stanislav_Frontend developer_CV.pdf';
-    link.target = '_blank';
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   const scrollToContact = () => {
     scrollTo('#contact');
@@ -125,7 +111,7 @@ const Banner = () => {
             size="lg"
             variant="outline"
             className="h-11"
-            onClick={downloadCV}
+            onClick={downloadCv}
           >
             {tCommon('download-cv')}
             <Download />

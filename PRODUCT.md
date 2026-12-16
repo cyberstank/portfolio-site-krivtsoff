@@ -57,10 +57,10 @@ but they are supporting evidence, not the headline.
 ## Capabilities and Constraints
 
 **What it does today.** One page, served in two languages (`/` in English, `/fr` in French), renders in
-order: fixed nav, hero, skills & technologies, experience timeline, projects, contact, footer, plus a
-floating back-to-top control. Category filters narrow the technology orbit and the projects showcase. The
-hero downloads the CV PDF. The contact section renders a location, two messenger QR codes and a form;
-the social links live in the footer.
+order: fixed nav, hero, skills & technologies, experience timeline, projects, contact, footer, plus two
+floating controls, CV download and back-to-top. Category filters narrow the technology orbit and the
+projects showcase. The CV PDF downloads from the nav, the hero and the floating control. The contact
+section renders a location, two messenger QR codes and a form; the social links live in the footer.
 
 **Technical constraints.**
 

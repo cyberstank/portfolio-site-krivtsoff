@@ -6,10 +6,10 @@ import Banner from '@/components/Banner';
 import Contact from '@/components/Contact';
 import CurtainStage from '@/components/CurtainStage';
 import Experience from '@/components/Experience';
+import FloatingActions from '@/components/FloatingActions';
 import Footer from '@/components/Footer';
 import NavBar from '@/components/NavBar';
 import Projects from '@/components/Projects';
-import ScrollToTop from '@/components/ScrollToTop';
 import SkillsAndTech from '@/components/SkillsAndTech';
 import { routing } from '@/i18n/routing';
 
@@ -38,7 +38,7 @@ const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
         </CurtainStage>
       </main>
       <Footer />
-      <ScrollToTop />
+      <FloatingActions />
     </div>
   );
 };
