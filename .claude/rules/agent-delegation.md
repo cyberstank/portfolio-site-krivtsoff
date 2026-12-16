@@ -1,53 +1,39 @@
-# Delegation and orchestration
+# Delegation
 
-Implementation that spans several files goes to the subagents in `.claude/agents/`, routed by each one's
-`description`, so the main conversation keeps conclusions, not file dumps. An explicit instruction from
-the user wins. The build → verify loop itself is `CLAUDE.md` § Self-verifying loop; this file is how to
-run the agents inside it.
+How to run the agents inside `CLAUDE.md` § Self-verifying loop. An explicit instruction from the user wins.
 
-| Task touches | Agent |
-| --- | --- |
-| What a visitor sees: section components, `src/components/ui/`, tokens in `globals.css`, layout, themes, motion, the copy keys a component reads | `frontend` |
-| Everything around the components: `src/app/**` structure and metadata, `src/i18n/` routing, `src/proxy.ts`, `src/constants/**`, config (`next.config.ts`, `tsconfig.json`, ESLint, PostCSS), dependencies, `public/` assets, `scripts/`, performance | `platform` |
-| Whether a change works and looks right in the browser | `verifier` |
-
-Both domains → both agents: in parallel when independent, sequentially when one needs the other's
-output. Do it yourself for a point fix (one value, a typo, a rename, commenting out an entry); a lookup
-is `Read`/`Grep`, or `Explore` when it sweeps many files.
+Route by each agent's `description`. Work in both domains goes to both `frontend` and `platform`: in
+parallel when independent, in sequence when one needs the other's output. Do a point fix yourself (one
+value, a typo, a rename, commenting out an entry).
 
 ## Briefing
 
-A subagent knows only its prompt, `CLAUDE.md`, the rules and its own file — not this conversation.
+An agent sees `CLAUDE.md` and the rules, not this conversation, and it cannot ask the user. Write the
+brief to a scratchpad file and pass its path, so the builder and the verifier work from the same text:
 
-- Give the goal, the acceptance criteria verbatim, the files involved and what is out of scope.
-- Pass every decision already made with the user (direction, copy, what stays untouched): the agent
-  cannot ask the user, and a guess at a settled question is wasted work.
-- State the constraints that bite in this task, e.g. "the dev server is live — no `npm run build`".
-- Say what to return: files changed, each criterion → how it is met, measurements, the `Docs:` lines.
-- A long brief goes into a file in the scratchpad and the prompt passes its path; the verifier and any
-  reviewer then judge against the same text.
+- the goal, the acceptance criteria verbatim, the files involved, what is out of scope;
+- every decision already settled with the user: direction, copy, what stays untouched;
+- the constraints that bite in this task, e.g. "the dev server is live — no `npm run build`";
+- a limit on the builder's own checks: one pass over the criteria, no scroll-position sweeps. The verdict
+  is the verifier's;
+- what to return: files changed, each criterion → how it is met, what was not checked, the `Docs:` lines.
 
-## Running agents
+## Running
 
-- **Continue, don't respawn.** A follow-up or correction goes to the same agent with `SendMessage`, which
-  keeps its context; a new agent starts from zero.
-- **One writer per file.** While an agent edits, leave its files alone and queue your change to it. A
-  change that lands during a verification: message the verifier to reload and mark the affected checks
-  `deferred`, then re-check them in a focused pass.
-- **A report is a claim.** Check `git status` / `git diff --stat` before relaying it. An interrupted agent
-  (rate limit, cancellation) may have landed nothing: look at the tree before resuming it.
-- **The owner edits the same tree in parallel.** Changes nobody delegated are theirs: never revert or
-  "fix" them; mention them, and update a doc they made false.
-- Background agents notify on completion: don't poll their output.
+- A follow-up or correction goes to the same agent with `SendMessage`; a new one starts from zero.
+- One writer per file: while an agent edits, queue your change to it. A change that lands during a
+  verification: tell the verifier to reload and mark the affected checks `deferred`, then re-check them.
+- A report is a claim: look at `git status` and the diff before relaying it. An interrupted agent may have
+  landed nothing.
+- The owner edits the same tree in parallel. Never revert or "fix" a change nobody delegated; mention it,
+  and update a doc it made false.
 
 ## The shared browser
 
-The chrome-devtools MCP drives one Chrome for the whole session; the selected page, emulation (viewport,
-colour scheme, reduced motion) and cookies persist from one caller to the next.
+The chrome-devtools MCP drives one Chrome for the whole session: the selected page, emulation and cookies
+persist from one caller to the next.
 
-- The `verifier` drives it; the main conversation only when no agent is using it.
-- Builders check their own work in a separate headless Chrome (`google-chrome --headless=new
-  --remote-debugging-port=<free port> --user-data-dir=$(mktemp -d)`, driven over CDP from Node's built-in
-  `fetch`/`WebSocket`), never in the shared one.
-- Whoever sets an emulation clears it (`emulate` with no options) before handing over. A leftover
-  viewport emulation silently locks `resize_page` for the next caller.
+- It belongs to the `verifier`; the main conversation uses it only when no agent does. Builders measure in
+  their own headless Chrome.
+- Whoever sets an emulation clears it (`emulate` with no options) before handing over. A leftover viewport
+  emulation silently locks `resize_page`.

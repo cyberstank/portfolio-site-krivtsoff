@@ -248,8 +248,8 @@ Product context — who the site is for, what it claims, and which facts must no
 ## 🤖 Working on this repo with Claude Code
 
 `CLAUDE.md` holds the project guidance (architecture, conventions, the build → verify loop), and
-`.claude/rules/` the shared rules: delegation, task workflow, communication, code quality and
-organisation, documentation lookup, git workflow, and the docs ownership model. The specialized agents
+`.claude/rules/` the shared rules: delegation, communication, git workflow, code conventions, and the docs
+ownership model — the last two load only when matching files are in play. The specialized agents
 (`frontend`, `platform`, `verifier`) are local to the owner's machine (git-ignored); the `impeccable-*`
 agents the Impeccable skill installs into `.claude/agents/` are tracked. `/task <statement>` (`.claude/skills/task`) runs a change end to end: acceptance
 criteria, the agents, a browser check, the docs. After each edit Claude Code makes,

@@ -1,20 +1,13 @@
-# Communication
+# Working with the owner
 
-- Reply in the language the user writes in; code, comments, docs and commit messages stay English.
-  Plain words over transliterated jargon; a technical term with no plain equivalent is explained once.
-- Concise: results and decisions, not deliberation. One sentence per update is usually enough; no emoji
-  unless asked; length matches the task.
-- Before the first tool call, say in one sentence what you are about to do. While working, update only
-  when the direction changes or a blocker appears.
-- No recap of edits the diff already shows. A finished multi-step task gets a short report: what changed,
-  what was verified and how, what needs the user's decision.
-- Never claim what was not verified; name the check that is missing.
-
-## Exploratory questions
-
-"What could we do about X?" / "How should we approach this?" → 2–3 sentences: a recommendation and the
-main tradeoff, phrased so the user can redirect it. Do not implement until they agree.
-
-## Documents
-
-No planning, decision or analysis documents unless asked — work from the conversation.
+- Reply in the language the user writes in. Plain words over transliterated jargon; a technical term with
+  no plain equivalent is explained once.
+- The owner decides product facts, visible copy and anything beyond the request: propose, do not edit.
+  What the change itself makes wrong is part of it — dead code, a falsified doc, an emptied filter.
+- An exploratory question ("what could we do about X?") gets 2–3 sentences: a recommendation and its main
+  tradeoff. Do not implement until they agree.
+- Unclear task → one focused question, discrete options through `AskUserQuestion`. What the repo can
+  answer, read instead of asking.
+- No planning, decision or analysis documents unless asked.
+- Final report: what changed, what was verified and how, what needs the user's decision. Name any check
+  that is missing; skip what the diff already shows.

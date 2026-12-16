@@ -37,7 +37,7 @@ the user's word (`.claude/rules/git-workflow.md`).
    - A defect that is cheap to reproduce: reproduce it first.
 4. **Dev server.** Code 000 → start `npm run dev` in the background and wait until it answers. Never run
    `npm run build` while it is up.
-5. **Build** through `frontend` / `platform` per the routing table, passing the brief's path. Send
+5. **Build** through `frontend` / `platform` by each agent's `description`, passing the brief's path. Send
    corrections and follow-ups to the same agent with `SendMessage`.
 6. **Verify** with `verifier`, the criteria verbatim.
    - On FAIL, its `FIX_HINTS` go back to the builder.

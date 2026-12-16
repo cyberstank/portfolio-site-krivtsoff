@@ -9,8 +9,8 @@ This file provides guidance to Claude Code when working with code in this reposi
   with the French translation added in the same change. See § Internationalization.
 - **Package manager**: Use **npm** for all scripts and dependency installation. Never pnpm or yarn.
 - **Git**: `main` is the deployed branch (Vercel). Do not commit or push unless the user asks; when
-  they do, work on a task branch off `main` rather than committing to it directly. Branch checks,
-  staging and pushing: `.claude/rules/git-workflow.md`.
+  they do, work on a task branch off `main` unless they name `main` itself. Branch checks, staging and
+  pushing: `.claude/rules/git-workflow.md`.
 - **TypeScript**: the repo is fully strict TypeScript (migrated 2026-07-26). No `.js`/`.jsx` under
   `src/` — never add one. `typescript` is pinned to `^5` (TS 7 breaks Next's `next.config.ts`
   transpiler) and `eslint` to `^9` (ESLint 10 needs a `typescript-eslint` that `eslint-config-next@16`
@@ -73,7 +73,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 Any task that changes what a visitor sees or how the site behaves MUST go through a
 build → verify → correct loop before it is reported as done. The loop is orchestrated in the main
-conversation (subagents cannot spawn subagents), using the three specialized agents. `/task <statement>`
+conversation (none of the three specialized agents has the `Agent` tool, so none can start another). `/task <statement>`
 (`.claude/skills/task`) runs it end to end; `.claude/rules/agent-delegation.md` covers briefing and
 running the agents.
 
@@ -301,8 +301,7 @@ them wrong.
   `<html>` only while a toggle is in flight, so no other view transition is affected.
 
 The other root documents: `PRODUCT.md` owns product truth (audience, positioning, protected facts) and
-wins on product and voice decisions; `DESIGN.md` wins on visual ones. See also
-`.claude/agents/frontend.md` and `.claude/rules/code-organization.md`.
+wins on product and voice decisions; `DESIGN.md` wins on visual ones.
 
 ### Environment variables
 
